@@ -1,0 +1,95 @@
+<!DOCTYPE html><html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EduLearn App</title>
+<style>
+body{margin:0;font-family:Arial;background:#dbeafe}
+.app{max-width:420px;margin:auto;background:white;min-height:100vh;border-radius:20px;box-shadow:0 0 20px rgba(0,0,0,0.3);overflow:hidden}
+.app-header{background:#673ab7;color:white;padding:15px;text-align:center;font-size:22px}
+.app-content{padding:15px;padding-bottom:70px}
+.card{background:#fff3e0;padding:15px;margin-bottom:15px;border-radius:15px}
+button{background:#4caf50;color:white;border:none;padding:8px 12px;border-radius:10px;margin:5px}
+input{padding:8px;border-radius:8px;border:1px solid #ccc}
+.bottom-nav{position:fixed;bottom:0;width:100%;max-width:420px;background:#ede7f6;display:flex;justify-content:space-around;padding:10px}
+.bottom-nav button{background:#673ab7}
+.hidden{display:none}
+</style>
+</head>
+<body><div class="app">
+  <div class="app-header">EduLearn – Learning App</div>
+  <div class="app-content"><!-- LANGUAGE BUTTONS -->
+<button onclick="setLang('en')">English</button>
+<button onclick="setLang('ta')">தமிழ்</button>
+
+<!-- STUDENT NAME -->
+<div class="card">
+  <h3 data-en="Enter Your Name" data-ta="உங்கள் பெயர்">Enter Your Name</h3>
+  <input id="studentName" placeholder="Name">
+  <button onclick="saveName()">Save</button>
+  <p id="welcome"></p>
+</div>
+
+<!-- HOME -->
+<div id="home" class="card">
+  <h2 data-en="Welcome" data-ta="வரவேற்கிறோம்">Welcome</h2>
+  <p data-en="Learn subjects and careers in a fun way." data-ta="பாடங்களையும் தொழில்களையும் எளிதாக கற்றுக்கொள்ளுங்கள்.">
+    Learn subjects and careers in a fun way.
+  </p>
+</div>
+
+<!-- SUBJECTS -->
+<div id="subjects" class="card hidden">
+  <h2 data-en="All Subjects" data-ta="அனைத்து பாடங்கள்">All Subjects</h2>
+  <ul>
+    <li>Maths</li><li>Science</li><li>Biology</li><li>Physics</li><li>Chemistry</li>
+    <li>History</li><li>Geography</li><li>Civics</li><li>Economics</li><li>English</li>
+  </ul>
+</div>
+
+<!-- DOCTOR CAREER -->
+<div id="doctor" class="card hidden">
+  <h2 data-en="Doctor Career" data-ta="மருத்துவர் தொழில்">Doctor Career</h2>
+  <p data-en="Doctors help people and save lives." data-ta="மருத்தவர்கள் மனிதர்களை காப்பாற்றுகிறார்கள்.">
+    Doctors help people and save lives.
+  </p>
+  <p><b>Subjects:</b> Biology, Chemistry, Physics</p>
+
+  <h3>Quiz 🧠</h3>
+  <p>Best subject for Doctor?</p>
+  <button onclick="correct()">Biology</button>
+  <button onclick="wrong()">History</button>
+  <p id="score">Score: 0</p>
+
+  <h3>Cartoon Learning 🎨</h3>
+  <p>👦 Ravi learns how heart works like a pump!</p>
+</div>
+
+  </div>
+</div><!-- BOTTOM NAV --><div class="bottom-nav">
+  <button onclick="showPage('home')">Home</button>
+  <button onclick="showPage('subjects')">Subjects</button>
+  <button onclick="showPage('doctor')">Doctor</button>
+</div><script>
+let score=0;
+function correct(){score++;document.getElementById('score').innerText='Score: '+score;alert('Correct 👍')}
+function wrong(){alert('Try again 😊')}
+
+function showPage(id){
+ document.querySelectorAll('.card').forEach(c=>c.classList.add('hidden'));
+ document.getElementById(id).classList.remove('hidden');
+}
+
+function saveName(){
+ let n=document.getElementById('studentName').value;
+ localStorage.setItem('name',n);
+ document.getElementById('welcome').innerText='Welcome, '+n+' 🎉';
+}
+
+function setLang(lang){
+ document.querySelectorAll('[data-en]').forEach(el=>{
+   el.innerText=el.getAttribute('data-'+lang);
+ });
+}
+</script></body>
+</html>
